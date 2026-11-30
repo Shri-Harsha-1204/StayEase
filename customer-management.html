@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Management | StayEase</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <nav class="navbar">
+        <h2 class="logo">StayEase<span>.</span></h2>
+
+        <ul class="nav-links">
+            <li><a href="admin.html">Dashboard</a></li>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="#" onclick="logout()">Logout</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="admin-dashboard">
+
+    <div class="admin-heading">
+        <p class="tagline">ADMINISTRATION PANEL</p>
+        <h1>Customer Management</h1>
+        <p>View registered StayEase customers.</p>
+    </div>
+
+    <div id="customer-list">
+        <p>Loading customers...</p>
+    </div>
+
+</section>
+
+<footer>
+    <p>© 2026 StayEase. All Rights Reserved.</p>
+</footer>
+
+<script src="script.js"></script>
+
+<script>
+
+async function loadCustomers() {
+
+    const list = document.getElementById("customer-list");
+
+    list.innerHTML = "<p>Loading customers...</p>";
+
+    try {
+
+        const response = await fetch(
+            "http://localhost:8080/api/all-bookings"
+        );
+
+        if (!response.ok) {
+            throw new Error("Unable to load customers");
+        }
+
+        const bookings = await response.json();
+
+        const customers = [];
+
+        bookings.forEach(booking => {
+
+            const email = (booking.customerEmail || "").toLowerCase();
+
+            if (!email) return;
+
+            const existing = customers.find(customer =>
+                customer.email.toLowerCase() === email
+            );
+
+            if (!existing) {
+
+                customers.push({
+                    name: booking.customerName,
+                    email: booking.customerEmail
+                });
+
+            }
+
+        });
+
+        if (customers.length === 0) {
+
+            list.innerHTML = `
+                <div class="booking-card empty-state">
+                    <h3>No Customers Found!</h3>
+                    <p>Customer details will appear here after a reservation is completed.</p>
+                </div>
+            `;
+
+            return;
+        }
+
+        list.innerHTML = "";
+
+        customers.forEach((customer, index) => {
+
+            const card = document.createElement("div");
+            card.className = "booking-card";
+
+            const heading = document.createElement("h2");
+            heading.textContent = "Customer #" + (index + 1);
+
+            const name = document.createElement("p");
+            name.textContent = "Name: " + customer.name;
+
+            const email = document.createElement("p");
+            email.textContent = "Email: " + customer.email;
+
+            card.appendChild(heading);
+            card.appendChild(name);
+            card.appendChild(email);
+
+            list.appendChild(card);
+
+        });
+
+    } catch (error) {
+
+        list.innerHTML = `
+            <div class="booking-card">
+                <h3>Unable to Load Customers</h3>
+                <p>Please make sure the Java backend is running.</p>
+            </div>
+        `;
+
+        console.error(error);
+
+    }
+
+}
+
+loadCustomers();
+
+</script>
+
+</body>
+</html>

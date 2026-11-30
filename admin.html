@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | StayEase</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+      <nav class="navbar">
+
+    <h2 class="logo">StayEase<span>.</span></h2>
+
+    <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="#" onclick="logout()">Logout</a></li>
+</ul>
+
+</nav>
+    </header>
+
+    <section class="admin-dashboard">
+
+        <div class="admin-heading">
+            <p class="tagline">ADMINISTRATION PANEL</p>
+            <h1>Admin Dashboard</h1>
+            <p>Manage your hotel operations from one place.</p>
+        </div>
+
+        <div class="admin-stats">
+
+            <div class="stat-card">
+                <img class="stat-image"
+src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=200"
+alt="Luxury hotel room">
+                <h3>Total Rooms</h3>
+                <p>50</p>
+            </div>
+
+            <div class="stat-card">
+               <img class="stat-image"
+src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=200"
+alt="Hotel reservation">
+                <h3>Total Bookings</h3>
+                <p>120</p>
+            </div>
+
+            <div class="stat-card">
+                <img class="stat-image"
+src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=200"
+alt="Hotel guests">
+                <h3>Total Customers</h3>
+                <p>85</p>
+            </div>
+
+            <div class="stat-card">
+                <img class="stat-image"
+src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=200"
+alt="Financial transactions">
+                <h3>Total Revenue</h3>
+                <p>₹2,50,000</p>
+            </div>
+
+        </div>
+
+        <div class="admin-actions">
+
+            <div class="admin-card">
+                <h2>Room Management</h2>
+                <p>Add, update and manage hotel rooms.</p>
+                <button onclick="adminAction('rooms')">Manage Rooms</button>
+            </div>
+
+            <div class="admin-card">
+                <h2>Booking Management</h2>
+                <p>View and manage customer reservations.</p>
+                <button onclick="adminAction('bookings')">Manage Bookings</button>
+            </div>
+
+            <div class="admin-card">
+                <h2>Customer Management</h2>
+                <p>View registered customer information.</p>
+                <button onclick="adminAction('customers')">View Customers</button>
+            </div>
+
+        </div>
+
+        <div id="admin-result"></div>
+
+    </section>
+
+    <footer>
+        <p>© 2026 StayEase. All Rights Reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

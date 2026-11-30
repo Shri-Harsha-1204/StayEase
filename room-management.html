@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Room Management | StayEase</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <nav class="navbar">
+        <h2 class="logo">StayEase<span>.</span></h2>
+
+        <ul class="nav-links">
+            <li><a href="admin.html">Dashboard</a></li>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="#" onclick="logout()">Logout</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="admin-dashboard">
+
+    <div class="admin-heading">
+        <p class="tagline">ADMINISTRATION PANEL</p>
+        <h1>Room Management</h1>
+        <p>View and manage your hotel rooms.</p>
+    </div>
+
+    <div class="admin-actions">
+
+    <div class="admin-card">
+        <h2>Standard Room</h2>
+        <p>Price: ₹1,500 / night</p>
+        <p>Availability: <span id="standard-status">Available</span></p>
+        <button onclick="toggleAvailability('standard')">
+            Change Availability
+        </button>
+    </div>
+
+    <div class="admin-card">
+        <h2>Deluxe Room</h2>
+        <p>Price: ₹2,500 / night</p>
+        <p>Availability: <span id="deluxe-status">Available</span></p>
+        <button onclick="toggleAvailability('deluxe')">
+            Change Availability
+        </button>
+    </div>
+
+    <div class="admin-card">
+        <h2>Luxury Suite</h2>
+        <p>Price: ₹4,000 / night</p>
+        <p>Availability: <span id="suite-status">Available</span></p>
+        <button onclick="toggleAvailability('suite')">
+            Change Availability
+        </button>
+    </div>
+
+</div>
+</section>
+
+<footer>
+    <p>© 2026 StayEase. All Rights Reserved.</p>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Dashboard | StayEase</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+
+    <h2 class="logo">StayEase<span>.</span></h2>
+
+    <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="#" onclick="logout()">Logout</a></li>
+    </ul>
+
+</nav>
+    </header>
+
+    <section class="dashboard">
+        <div class="dashboard-heading">
+            <p class="tagline">CUSTOMER PORTAL</p>
+            <h1>Welcome to Your Dashboard</h1>
+            <p>Manage your hotel reservations with ease.</p>
+        </div>
+
+        
+<div class="dashboard-cards">
+
+    <div class="dashboard-card">
+        <img src="book-room.png" class="dashboard-image" alt="Book a Room">
+        <h3>Book a Room</h3>
+        <p>Explore our rooms and find your perfect stay.</p>
+        <a href="rooms.html" class="btn">Explore Rooms</a>
+    </div>
+
+    <div class="dashboard-card">
+    <img src="my-bookings.png" class="dashboard-image" alt="My Bookings">
+    <h3>My Bookings</h3>
+    <p>View your reservation details and booking history.</p>
+    <a href="my-bookings.html" class="dashboard-btn">
+        View Bookings
+    </a>
+</div>
+
+<div class="dashboard-card">
+    <img src="my-bills.png" class="dashboard-image" alt="My Bills">
+    <h3>My Bills</h3>
+    <p>Check your reservation charges and bills.</p>
+    <a href="my-bills.html" class="dashboard-btn">
+        View Bills
+    </a>
+</div>
+
+</div>
+
+
+      
+
+    </section>
+
+    <footer>
+        <p>© 2026 StayEase. All Rights Reserved.</p>
+    </footer>
+
+   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="script.js"></script>
+
+<script>
+    showBookings();
+</script>
+
+</body>
+</html>

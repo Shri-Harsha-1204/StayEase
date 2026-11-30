@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Rooms | StayEase</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+       
+<nav class="navbar">
+    <h2 class="logo">StayEase<span>.</span></h2>
+
+    <ul class="nav-links">
+        <li>
+            <a href="index.html">Home</a>
+        </li>
+
+        <li id="contact-link">
+            <a href="index.html#contact">Contact Details</a>
+        </li>
+    </ul>
+</nav>
+
+    </header>
+
+    <section class="rooms-header">
+        <p class="tagline">EXPLORE YOUR OPTIONS</p>
+        <h1>Our Rooms & Suites</h1>
+        <p>Find the perfect room for your perfect stay.</p>
+    </section>
+
+    <section class="rooms-container">
+
+        <div class="room-card">
+            
+
+<img src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?w=800" alt="Standard Room">
+
+
+            <div class="room-info">
+                <h2>Standard Room</h2>
+                <p>Comfortable and affordable accommodation
+                   for a relaxing stay.</p>
+                <h3>₹1,500 <span>/ night</span></h3>
+               <a href="booking.html?room=Standard" class="btn">Book Now</a>
+            </div>
+        </div>
+
+        <div class="room-card">
+            <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace"
+                 alt="Deluxe Room">
+
+            <div class="room-info">
+                <h2>Deluxe Room</h2>
+                <p>Enjoy extra space, elegant interiors
+                   and premium comfort.</p>
+                <h3>₹2,500 <span>/ night</span></h3>
+                <a href="booking.html?room=Deluxe" class="btn">Book Now</a>
+            </div>
+        </div>
+
+        <div class="room-card">
+            <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32"
+                 alt="Suite Room">
+
+            <div class="room-info">
+                <h2>Luxury Suite</h2>
+                <p>Experience luxury with spacious interiors
+                   and an exclusive atmosphere.</p>
+                <h3>₹4,000 <span>/ night</span></h3>
+               <a href="booking.html?room=Suite" class="btn">Book Now</a>
+            </div>
+        </div>
+
+    </section>
+
+<section class="contact" id="contact">
+    <p class="tagline">GET IN TOUCH</p>
+    <h2>Contact Details</h2>
+
+    <p>Phone: 1234567890</p>
+    <p>Email: contact@stayease.com</p>
+</section>
+<div id="login-modal" class="login-modal">
+    <div class="login-modal-content">
+        <h2>Login Required</h2>
+        <p>Please login to your StayEase account before booking a room.</p>
+
+        <button id="login-now-btn" class="btn">Login Now</button>
+        <button id="cancel-login-btn" class="btn">Cancel</button>
+    </div>
+</div>
+    <footer>
+        <p>© 2026 StayEase. All Rights Reserved.</p>
+    </footer>
+<script src="script.js"></script>
+<script>
+    if (localStorage.getItem("loggedInAdmin")) {
+        document.getElementById("contact-link").style.display = "none";
+    }
+</script>
+<script>
+// Display room availability
+
+const availability = JSON.parse(
+    localStorage.getItem("roomAvailability")
+) || {
+    standard: true,
+    deluxe: true,
+    suite: true
+};
+
+const roomKeys = ["standard", "deluxe", "suite"];
+
+document.querySelectorAll(".room-card").forEach((card, index) => {
+
+    const button = card.querySelector(".btn");
+    const room = roomKeys[index];
+
+    if (!availability[room]) {
+
+        button.textContent = "Currently Unavailable";
+        button.removeAttribute("href");
+        button.style.pointerEvents = "none";
+        button.style.opacity = "0.5";
+
+    }
+
+});
+</script>
+</body>
+</html>
